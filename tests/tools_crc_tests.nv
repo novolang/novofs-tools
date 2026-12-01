@@ -1,0 +1,35 @@
+// tools_crc_tests.nv — the checksum the superblock probe of an image
+// compares, against the catalogue.
+//
+// The probe of `novofs-tools` reads a record as
+// `[type u8 | flags u8 | len u16 | payload | crc32c u32]` and sums the
+// head and the payload with `crc.crc32c_start`, `crc.crc32c_step` and
+// `crc.crc32c_finish`.  CRC-32C over the nine bytes `123456789` is
+// 0xE3069283, the check value of the Castagnoli polynomial.  The first
+// record of a volume written by novofs 0.1.0 is the fifteen bytes below,
+// and the sum it stored is 0xA62333E3.  Both numbers are computed apart
+// from the package.
+
+use std.bytes
+use std.test
+use crc
+
+// The sum as the probe computes it: start, fold, finish.
+fn slice_sum(b: Bytes) -> Int
+    var c = crc.crc32c_start()
+    for i in 0..bytes.len(b)
+        c = crc.crc32c_step(c, bytes.byte_at(b, i) ?? 0)
+    crc.crc32c_finish(c)
+
+@test
+fn test_the_sum_the_probe_compares_is_the_catalogue_crc_32c() []
+    test.case("the check string sums to the published check value")
+    test.assert_eq(slice_sum(bytes.from_str("123456789")), 0xE3069283)
+
+    test.case("the first record of a volume written by novofs 0.1.0 sums to the value it stored")
+    let record = bytes.from_hex("02000b000101640f00000010000000") ?? bytes.zeros(0)
+    test.assert_eq(bytes.len(record), 15)
+    test.assert_eq(slice_sum(record), 0xA62333E3)
+
+    test.case("the empty slice sums to zero")
+    test.assert_eq(slice_sum(bytes.zeros(0)), 0)

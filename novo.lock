@@ -3,9 +3,9 @@
 [crc-nv]
 source = "registry"
 url = "https://registry.novo-lang.org"
-req = "^0.1.6"
-version = "0.1.6"
-hash = "9bd6208bf22869394a7c6bd43718a0bb02f3f7d83a6ea1d2ccb20a7ac7335f0f"
+req = "^0.2.0"
+version = "0.2.0"
+hash = "092fcadadf927ea046a8d5151882360d2ab4e45908a92141021998ad9cbb34b3"
 
 [embedded-hal-nv]
 source = "registry"
@@ -17,6 +17,6 @@ hash = "5a3f44dfab95b22e63fd4fa27eba722d5f1930e44792ee27eaf10b2f703fdb42"
 [novofs]
 source = "registry"
 url = "https://registry.novo-lang.org"
-req = "^0.3.1"
-version = "0.3.1"
-hash = "fffb5939590c81c8d05aa38e4e638a8c6a41c414fadabaccc6261c463285ced1"
+req = "^0.3.4"
+version = "0.3.4"
+hash = "ddc3c5dcb4cdddbaba2a633a85d8d33f5c17ae447881c761a149751cb3c9547a"

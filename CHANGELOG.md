@@ -5,6 +5,12 @@ All notable changes to novofs-tools are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.5 — 2026-12-02
+
+The dependency range of crc-nv is `^0.2.0`, and that of novofs is `^0.3.4`, the release that asks for it: one version of crc-nv is built into a program, so the two ranges move together.  The superblock probe of the image tool calls `crc.crc32c_start`, `crc.crc32c_step` and `crc.crc32c_finish`, which crc-nv 0.2.0 keeps, and a record's sum is the same value as before.  No signature and no answer changes.
+
+`tests/tools_crc_tests.nv` has one case: the sum of `123456789` is 0xE3069283, the first record of a volume written by novofs 0.1.0 sums to the 0xA62333E3 it stored, and the empty slice sums to zero.
+
 ## 0.1.4 — 2026-11-27
 
 The README program for the power-cut test calls `nvfs.format` and `hostfs.file_write` without a binding.  No signature of the package changed.
